@@ -124,34 +124,17 @@ extension TransactionStatusExt on TransactionStatus {
   String get displayName {
     switch (this) {
       case TransactionStatus.pending:
-        return 'Pending';
-      case TransactionStatus.processing:
-        return 'Processing';
-      case TransactionStatus.succeeded:
-        return 'Completed';
-      case TransactionStatus.failed:
-        return 'Failed';
-      case TransactionStatus.canceled:
-        return 'Canceled';
-      case TransactionStatus.refunded:
-        return 'Refunded';
-    }
-  }
-
-  String get kurdiName {
-    switch (this) {
-      case TransactionStatus.pending:
         return 'چاوەڕێدان';
       case TransactionStatus.processing:
         return 'لە پرۆسەدا';
       case TransactionStatus.succeeded:
         return 'تەواو بوو';
       case TransactionStatus.failed:
-        return 'شکست هێنا';
+        return 'شکستی هێنا';
       case TransactionStatus.canceled:
-        return 'لەبیر کرا';
+        return 'هەڵوەشێنراوە';
       case TransactionStatus.refunded:
-        return 'گێڕانەوە کرا';
+        return 'پارە گەڕێنرایەوە';
     }
   }
 }

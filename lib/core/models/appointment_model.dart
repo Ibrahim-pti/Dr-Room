@@ -184,11 +184,6 @@ enum AppointmentType {
       .firstWhere((t) => t.apiValue == value, orElse: () => inPerson);
 
   String get displayName => switch (this) {
-    AppointmentType.inPerson => 'In person',
-    AppointmentType.online => 'Online',
-  };
-
-  String get kurdiName => switch (this) {
     AppointmentType.inPerson => 'سەردانی نۆرینگە',
     AppointmentType.online => 'ڕاوێژی ئۆنلاین',
   };
@@ -210,13 +205,6 @@ enum AppointmentStatus {
       .firstWhere((s) => s.apiValue == value, orElse: () => pending);
 
   String get displayName => switch (this) {
-    AppointmentStatus.pending => 'Pending',
-    AppointmentStatus.confirmed => 'Confirmed',
-    AppointmentStatus.cancelled => 'Cancelled',
-    AppointmentStatus.completed => 'Completed',
-  };
-
-  String get kurdiName => switch (this) {
     AppointmentStatus.pending => 'چاوەڕوانکراو',
     AppointmentStatus.confirmed => 'پەسەندکراو',
     AppointmentStatus.cancelled => 'هەڵوەشاوە',

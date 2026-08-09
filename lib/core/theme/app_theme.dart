@@ -8,6 +8,9 @@ class AppTheme {
   static ThemeData get light => ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
+        // Kurdish letterforms for everything Material draws for us — dialogs,
+        // snack bars, date pickers, unstyled TextFields — not just our widgets.
+        fontFamily: AppTypography.fontFamily,
         scaffoldBackgroundColor: AppColors.backgroundLight,
         colorScheme: const ColorScheme.light(
           primary: AppColors.primary,
@@ -78,6 +81,7 @@ class AppTheme {
   static ThemeData get dark => ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
+        fontFamily: AppTypography.fontFamily,
         scaffoldBackgroundColor: AppColors.backgroundDark,
         colorScheme: const ColorScheme.dark(
           primary: AppColors.primary,

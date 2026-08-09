@@ -485,5 +485,18 @@
   "dd_no_address": "No address provided",
   "dd_slot_taken": "Sorry, that time was just taken. Please pick another.",
   "dd_you_save": "You save {}",
-  "appointment_cancelled": "Appointment cancelled successfully"
+  "appointment_cancelled": "Appointment cancelled successfully",
+  "top_labs": "Top Labs",
+  "session_expired": "Session expired",
+  "err_request_timeout": "The server took too long to respond.",
+  "err_load_doctors": "Could not load doctors",
+  "err_load_appointments": "Could not load appointments",
+  "err_book_appointment": "Could not book the appointment",
+  "err_cancel_appointment": "Could not cancel the appointment",
+  "err_delete_payment_method": "Failed to delete payment method",
+  "choose_doctor_first": "Choose a doctor first",
+  "pm_credit_card": "Credit Card (Stripe)",
+  "pm_zain_cash": "ZainCash",
+  "pm_fib": "FIB (First Iraqi Bank)",
+  "pm_fast_pay": "FastPay"
 }

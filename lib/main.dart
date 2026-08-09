@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:easy_localization/easy_localization.dart';
+// intl's TextDirection would otherwise shadow the one from dart:ui.
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
 import 'package:provider/provider.dart';
@@ -52,9 +53,11 @@ void main() async {
   runApp(
     ProviderScope(
       child: EasyLocalization(
-        supportedLocales: const [Locale('en'), Locale('ar'), Locale('ckb')],
+        supportedLocales: const [Locale('ckb'), Locale('ar'), Locale('en')],
         path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
+        // Kurdish is the app's primary language, so an untranslated key falls
+        // back to Kurdish rather than dropping the user into English.
+        fallbackLocale: const Locale('ckb'),
         startLocale: const Locale('ckb'),
         child: const DrRoomApp(),
       ),
@@ -96,12 +99,24 @@ class DrRoomApp extends StatelessWidget {
             ],
             supportedLocales: context.supportedLocales,
             locale: context.locale,
+            // 'ckb' is not a locale Flutter's own delegates know about, so the
+            // text direction it would infer is unreliable. Pin it explicitly
+            // from the active locale instead.
+            builder: (context, child) => Directionality(
+              textDirection: _directionFor(context.locale),
+              child: child ?? const SizedBox.shrink(),
+            ),
             home: const AppFlow(),
           );
         },
       ),
     );
   }
+}
+
+/// Kurdish and Arabic are right-to-left; English is the only LTR locale here.
+TextDirection _directionFor(Locale locale) {
+  return locale.languageCode == 'en' ? TextDirection.ltr : TextDirection.rtl;
 }
 
 /// Manages the app flow: Splash → Onboarding → Login ↔ Register → Home

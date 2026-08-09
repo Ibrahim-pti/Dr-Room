@@ -484,5 +484,19 @@
   "dd_no_address": "ناونیشان دیاری نەکراوە",
   "dd_slot_taken": "ببوورە، ئەم کاتە هەر ئێستا گیرا. کاتێکی تر هەڵبژێرە.",
   "dd_you_save": "{} پاشەکەوتت کرد",
-  "appointment_cancelled": "نۆرەکە بە سەرکەوتوویی هەڵوەشایەوە"
+  "appointment_cancelled": "نۆرەکە بە سەرکەوتوویی هەڵوەشایەوە",
+  "app_name": "دکتۆر ڕووم",
+  "top_medical": "لیستی خزمەتگوزارییە پزیشکییەکان",
+  "session_expired": "دانیشتنەکەت بەسەرچووە",
+  "err_request_timeout": "ڕاژەکار ماوەیەکی زۆری خایاند بۆ وەڵامدانەوە.",
+  "err_load_doctors": "نەتوانرا لیستی پزیشکەکان بهێنرێت",
+  "err_load_appointments": "نەتوانرا کاتەکانت بهێنرێن",
+  "err_book_appointment": "نەتوانرا کاتەکە تۆمار بکرێت",
+  "err_cancel_appointment": "نەتوانرا کاتەکە هەڵبوەشێنرێتەوە",
+  "err_delete_payment_method": "نەتوانرا شێوازی پارەدان بسڕدرێتەوە",
+  "choose_doctor_first": "سەرەتا پزیشکێک هەڵبژێرە",
+  "pm_credit_card": "کارتی بانکی (Stripe)",
+  "pm_zain_cash": "زەین کاش",
+  "pm_fib": "بانکی یەکەمی عێراق (FIB)",
+  "pm_fast_pay": "فاست پەی"
 }

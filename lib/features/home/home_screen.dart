@@ -1855,7 +1855,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: Text(
                                     next
                                         .status
-                                        .kurdiName, // Kurdish translation for status
+                                        .displayName,
                                     style: GoogleFonts.poppins(
                                       color: next.status.color,
                                       fontSize: 11,

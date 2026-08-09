@@ -171,7 +171,7 @@
   "doctor_desc": "{} هو واحد من أفضل الأطباء في المنطقة. متخصص في {}، ويقدم رعاية ممتازة وتشخيصًا دقيقًا لجميع المرضى.",
   "available_time": "الأوقات المتاحة",
   "top_doctors": "أفضل الأطباء",
-  "top_labs": "أفضل المختبرات الطبية",
+  "top_labs": "قائمة المختبرات",
   "best_labs_desc": "أفضل المختبرات في جميع مدن كردستان",
   "search_labs": "ابحث عن المختبرات...",
   "all_cities": "الكل",
@@ -485,5 +485,18 @@
   "dd_no_address": "لم يتم تحديد العنوان",
   "dd_slot_taken": "عذراً، تم حجز هذا الوقت للتو. اختر وقتاً آخر.",
   "dd_you_save": "وفّرت {}",
-  "appointment_cancelled": "تم إلغاء الموعد بنجاح"
+  "appointment_cancelled": "تم إلغاء الموعد بنجاح",
+  "top_medical": "قائمة الخدمات الطبية",
+  "session_expired": "انتهت صلاحية الجلسة",
+  "err_request_timeout": "استغرق الخادم وقتاً طويلاً للرد.",
+  "err_load_doctors": "تعذر تحميل قائمة الأطباء",
+  "err_load_appointments": "تعذر تحميل المواعيد",
+  "err_book_appointment": "تعذر حجز الموعد",
+  "err_cancel_appointment": "تعذر إلغاء الموعد",
+  "err_delete_payment_method": "تعذر حذف طريقة الدفع",
+  "choose_doctor_first": "اختر طبيباً أولاً",
+  "pm_credit_card": "بطاقة ائتمان (Stripe)",
+  "pm_zain_cash": "زين كاش",
+  "pm_fib": "بنك العراق الأول (FIB)",
+  "pm_fast_pay": "فاست باي"
 }

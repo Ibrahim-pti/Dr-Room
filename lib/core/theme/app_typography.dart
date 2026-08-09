@@ -4,6 +4,9 @@ import 'package:dr_room/core/theme/dr_room_fonts.dart';
 class AppTypography {
   AppTypography._();
 
+  /// The bundled Kurdish family every style in the app is built on.
+  static const String fontFamily = GoogleFonts.kurdishFamily;
+
   static TextStyle get _baseKurdish => GoogleFonts.notoNaskhArabic();
 
   // ─── Headings ─────────────────────────────────────────────
