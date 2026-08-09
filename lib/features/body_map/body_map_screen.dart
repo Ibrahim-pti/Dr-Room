@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../core/utils/api_client.dart';
 import 'organ_details_screen.dart';
 
 class BodyMapScreen extends StatefulWidget {
@@ -425,43 +427,36 @@ class _BodyMapScreenState extends State<BodyMapScreen> {
 
   Future<void> _fetchAnatomyApiData() async {
     setState(() => isLoadingApi = true);
-    final urls = [
-      'http://127.0.0.1:8000/api/anatomy/organs',
-      'http://10.0.2.2:8000/api/anatomy/organs',
-      'http://localhost:8000/api/anatomy/organs',
-    ];
 
     bool fetchedFromLaravel = false;
 
-    for (final url in urls) {
-      try {
-        final response = await http
-            .get(Uri.parse(url))
-            .timeout(const Duration(seconds: 2));
+    // The backend serves all 27 parts from one cached response. Going through
+    // ApiClient means the host follows AppConfig instead of a hardcoded
+    // loopback address that only ever resolved on the dev machine.
+    try {
+      final response = await ApiClient.get('/anatomy/organs');
 
-        if (response.statusCode == 200) {
-          final jsonBody = json.decode(response.body);
-          if (jsonBody['status'] == 'success' && jsonBody['data'] != null) {
-            final Map<String, dynamic> apiData = Map<String, dynamic>.from(
-              jsonBody['data'],
-            );
-            if (mounted) {
-              setState(() {
-                apiData.forEach((key, value) {
-                  if (value is Map) {
-                    organQuickData[key] = Map<String, dynamic>.from(value);
-                  }
-                });
-                isLoadingApi = false;
+      if (response.statusCode == 200) {
+        final jsonBody = json.decode(response.body);
+        if (jsonBody['status'] == 'success' && jsonBody['data'] != null) {
+          final Map<String, dynamic> apiData = Map<String, dynamic>.from(
+            jsonBody['data'],
+          );
+          if (apiData.isNotEmpty && mounted) {
+            setState(() {
+              apiData.forEach((key, value) {
+                if (value is Map) {
+                  organQuickData[key] = Map<String, dynamic>.from(value);
+                }
               });
-              fetchedFromLaravel = true;
-              break;
-            }
+              isLoadingApi = false;
+            });
+            fetchedFromLaravel = true;
           }
         }
-      } catch (_) {
-        // Try next candidate URL
       }
+    } catch (_) {
+      // Fall through to the on-device Wikipedia fetch below.
     }
 
     if (!fetchedFromLaravel) {

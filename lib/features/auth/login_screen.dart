@@ -1,14 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:dr_room/core/theme/dr_room_fonts.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_typography.dart';
-import '../../core/widgets/dr_widgets.dart';
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/utils/api_client.dart';
 import 'package:flutter/services.dart';
 

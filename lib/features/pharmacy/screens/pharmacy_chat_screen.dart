@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/utils/api_client.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:iconsax_flutter/iconsax_flutter.dart';
 import '../models/pharmacy_model.dart';
 
 class PharmacyChatScreen extends StatefulWidget {
@@ -78,7 +79,7 @@ class _PharmacyChatScreenState extends State<PharmacyChatScreen> {
                 shape: BoxShape.circle,
                 image: widget.pharmacy.profileImage != null
                     ? DecorationImage(
-                        image: NetworkImage('http://127.0.0.1:8000/storage/${widget.pharmacy.profileImage}'),
+                        image: NetworkImage(ApiClient.getImageUrl(widget.pharmacy.profileImage)),
                         fit: BoxFit.cover,
                       )
                     : const DecorationImage(
@@ -154,7 +155,7 @@ class _PharmacyChatScreenState extends State<PharmacyChatScreen> {
                         CircleAvatar(
                           radius: 16,
                           backgroundImage: widget.pharmacy.profileImage != null
-                            ? NetworkImage('http://127.0.0.1:8000/storage/${widget.pharmacy.profileImage}') as ImageProvider
+                            ? NetworkImage(ApiClient.getImageUrl(widget.pharmacy.profileImage)) as ImageProvider
                             : const AssetImage('assets/images/pharmacy1.jpg'),
                         ),
                         const SizedBox(width: 8),

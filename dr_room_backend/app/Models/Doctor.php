@@ -50,6 +50,12 @@ class Doctor extends Model
         return $this->hasMany(DoctorSchedule::class);
     }
 
+    /** One-off blocked windows (leave, conference) that override the schedule */
+    public function timeOffs()
+    {
+        return $this->hasMany(DoctorTimeOff::class);
+    }
+
     /** Patient reviews left for this doctor */
     public function reviews()
     {

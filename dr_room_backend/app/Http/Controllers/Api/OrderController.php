@@ -41,7 +41,7 @@ class OrderController extends Controller
             DB::beginTransaction();
 
             $order = Order::create([
-                'patient_id' => Auth::id() ?? 1, // Fallback if auth is incomplete in flutter app for now
+                'patient_id' => Auth::id(),
                 'service_type' => $request->service_type,
                 'subtotal' => $request->subtotal,
                 'extra_fee' => $request->extra_fee,

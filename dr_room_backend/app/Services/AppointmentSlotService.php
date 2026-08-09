@@ -39,6 +39,7 @@ class AppointmentSlotService
         }
 
         $taken = $this->takenTimes($doctor);
+        $timeOffs = $this->timeOffs($doctor);
         $today = Carbon::today();
         $days = [];
 
@@ -50,7 +51,7 @@ class AppointmentSlotService
                 continue;
             }
 
-            $slots = $this->slotsForDate($daySchedules, $date, $taken);
+            $slots = $this->slotsForDate($daySchedules, $date, $taken, $timeOffs);
 
             // A day with nothing left (all past or all booked) is not offered.
             if (empty($slots)) {
@@ -89,7 +90,7 @@ class AppointmentSlotService
 
         $wanted = $dateTime->format('H:i');
 
-        foreach ($this->slotsForDate($daySchedules, $dateTime->copy()->startOfDay(), $this->takenTimes($doctor)) as $slot) {
+        foreach ($this->slotsForDate($daySchedules, $dateTime->copy()->startOfDay(), $this->takenTimes($doctor), $this->timeOffs($doctor)) as $slot) {
             if ($slot['time'] === $wanted && ! $slot['taken']) {
                 return true;
             }
@@ -104,7 +105,7 @@ class AppointmentSlotService
      *
      * @return array<int, array{time: string, label: string, taken: bool, reason?: string}>
      */
-    private function slotsForDate(Collection $daySchedules, Carbon $date, Collection $taken): array
+    private function slotsForDate(Collection $daySchedules, Carbon $date, Collection $taken, Collection $timeOffs): array
     {
         $now = Carbon::now();
         $slots = [];
@@ -123,8 +124,17 @@ class AppointmentSlotService
             while ($cursor->lessThan($end)) {
                 if ($cursor->greaterThan($now)) {
                     $key = $cursor->format('Y-m-d H:i');
-                    
-                    if (!$schedule->is_available) {
+                    $timeOff = $this->timeOffCovering($timeOffs, $cursor);
+
+                    if ($timeOff) {
+                        // A booked-out window wins over the weekly pattern.
+                        $slots[$key] = [
+                            'time' => $cursor->format('H:i'),
+                            'label' => $cursor->format('h:i A'),
+                            'taken' => true,
+                            'reason' => $timeOff->reason ?: __('بەردەست نییە'),
+                        ];
+                    } elseif (!$schedule->is_available) {
                         // Mark as taken with a reason
                         $slots[$key] = [
                             'time' => $cursor->format('H:i'),
@@ -149,6 +159,31 @@ class AppointmentSlotService
         ksort($slots);
 
         return array_values($slots);
+    }
+
+    /**
+     * Time-off windows overlapping the bookable horizon.
+     *
+     * @return Collection<int, \App\Models\DoctorTimeOff>
+     */
+    private function timeOffs(Doctor $doctor): Collection
+    {
+        return $doctor->timeOffs()
+            ->where('end_datetime', '>=', Carbon::now())
+            ->where('start_datetime', '<=', Carbon::today()->addDays(self::HORIZON_DAYS))
+            ->get();
+    }
+
+    /** The time-off window containing [$moment], if any. */
+    private function timeOffCovering(Collection $timeOffs, Carbon $moment): ?\App\Models\DoctorTimeOff
+    {
+        foreach ($timeOffs as $timeOff) {
+            if ($moment->betweenIncluded($timeOff->start_datetime, $timeOff->end_datetime)) {
+                return $timeOff;
+            }
+        }
+
+        return null;
     }
 
     /** "Y-m-d H:i" of every appointment that still holds a slot. */

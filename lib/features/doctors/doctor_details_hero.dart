@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
@@ -8,7 +7,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../core/providers/favorite_provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/dr_room_fonts.dart';
-import '../../core/utils/api_client.dart';
 import 'doctor_details_models.dart';
 
 /// Full-bleed hero carousel with the doctor's photos, collapsible app bar,

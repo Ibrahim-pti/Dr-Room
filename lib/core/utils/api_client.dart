@@ -21,10 +21,13 @@ class ApiClient {
   static String get baseUrl => AppConfig.baseUrl;
   static String get storageUrl => AppConfig.storageUrl;
 
-  static String getImageUrl(String path) {
-    if (path.isEmpty) return '';
+  /// Absolute URL for a stored image. Accepts null because most model fields
+  /// holding an image path are nullable; callers get an empty string back and
+  /// can fall back to their placeholder.
+  static String getImageUrl(String? path) {
+    if (path == null || path.isEmpty) return '';
     if (path.startsWith('http')) return path;
-    
+
     final origin = AppConfig.baseUrl.replaceAll(RegExp(r'/api/?$'), '');
     final cleanPath = path.startsWith('/') ? path : '/$path';
     // Handle the case where path already contains /storage

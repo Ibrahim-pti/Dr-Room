@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../../core/utils/api_client.dart';
 import 'package:iconsax_flutter/iconsax_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -6,7 +8,6 @@ import '../models/pharmacy_model.dart';
 import '../models/medication_model.dart';
 import '../models/offer_model.dart';
 import '../data/pharmacy_repository.dart';
-import '../../../core/theme/app_colors.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/cart_provider.dart';
@@ -184,7 +185,7 @@ class _PharmacyDetailScreenState extends ConsumerState<PharmacyDetailScreen> {
               image: widget.pharmacy.profileImage != null
                   ? DecorationImage(
                       image: NetworkImage(
-                        'http://127.0.0.1:8000/storage/${widget.pharmacy.profileImage}',
+                        ApiClient.getImageUrl(widget.pharmacy.profileImage),
                       ),
                       fit: BoxFit.cover,
                     )
@@ -944,7 +945,7 @@ class _PharmacyDetailScreenState extends ConsumerState<PharmacyDetailScreen> {
                     image: offer.imageUrl != null
                         ? DecorationImage(
                             image: NetworkImage(
-                              'http://127.0.0.1:8000/storage/${offer.imageUrl}',
+                              ApiClient.getImageUrl(offer.imageUrl),
                             ),
                             fit: BoxFit.cover,
                           )
@@ -1056,7 +1057,7 @@ class _PharmacyDetailScreenState extends ConsumerState<PharmacyDetailScreen> {
                 image: med.imageUrl != null
                     ? DecorationImage(
                         image: NetworkImage(
-                          'http://127.0.0.1:8000/storage/${med.imageUrl}',
+                          ApiClient.getImageUrl(med.imageUrl),
                         ),
                         fit: BoxFit.cover,
                       )

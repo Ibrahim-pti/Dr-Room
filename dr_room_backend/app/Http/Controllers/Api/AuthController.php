@@ -12,7 +12,6 @@ class AuthController extends Controller
 {
     public function login(Request $request)
     {
-        \Log::info('login hit', $request->all());
         $request->validate([
             'phone' => 'required|string',
             'password' => 'required|string',
@@ -45,7 +44,9 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'کۆدەکە نێردرا بۆ مۆبایلەکەت',
-            'otp' => $otp, // For dev purposes
+            // Echoed back so the app can be tested without a real SMS gateway.
+            // Never in production — it would hand the code to any caller.
+            'otp' => app()->environment('production') ? null : $otp,
             'phone' => $user->phone
         ]);
     }
@@ -56,13 +57,16 @@ class AuthController extends Controller
             'name' => 'required|string|max:255',
             'phone' => 'required|string|unique:users',
             'password' => 'required|string|min:6',
-            'role' => 'nullable|string|in:patient,doctor,nurse,lab,pharmacy,admin'
         ]);
 
         $otp = 1234; // کۆدەکە جێگیر کراوە بۆ تێستکردن
-        
-        $role = $request->role ?? 'patient';
-        $status = ($role === 'patient') ? 'approved' : 'pending';
+
+        // Public sign-up only ever creates patients. Staff accounts (doctor,
+        // nurse, lab, pharmacy) go through /staff/register, and admins are
+        // created by an existing admin via /api/admin/add-admin — accepting a
+        // role from the request body here would let anyone claim one.
+        $role = 'patient';
+        $status = 'approved';
 
         $user = User::create([
             'name' => $request->name,
@@ -76,14 +80,15 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'هەژمارەکەت دروستکرا، تکایە کۆدەکە بنووسە',
-            'otp' => $otp, // For dev purposes
+            // Echoed back so the app can be tested without a real SMS gateway.
+            // Never in production — it would hand the code to any caller.
+            'otp' => app()->environment('production') ? null : $otp,
             'phone' => $user->phone
         ], 201);
     }
 
     public function verifyOtp(Request $request)
     {
-        \Log::info('verifyOtp hit', $request->all());
         $request->validate([
             'phone' => 'required|string',
             'otp_code' => 'required|string'
