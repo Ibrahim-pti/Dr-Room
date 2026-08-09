@@ -531,7 +531,7 @@ class DrChipRow extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: AppDimens.sm),
+        separatorBuilder: (_, _) => const SizedBox(width: AppDimens.sm),
         itemBuilder: (context, i) {
           final active = i == current;
           return GestureDetector(
@@ -691,8 +691,8 @@ class DrThumb extends StatelessWidget {
         width: w,
         height: h,
         fit: BoxFit.cover,
-        placeholder: (_, __) => placeholder(),
-        errorWidget: (_, __, ___) => placeholder(),
+        placeholder: (_, _) => placeholder(),
+        errorWidget: (_, _, _) => placeholder(),
       );
     } else {
       image = Image.asset(
@@ -700,7 +700,7 @@ class DrThumb extends StatelessWidget {
         width: w,
         height: h,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => placeholder(),
+        errorBuilder: (_, _, _) => placeholder(),
       );
     }
 
@@ -923,7 +923,7 @@ class DrIconTile extends StatelessWidget {
                     padding: const EdgeInsets.all(AppDimens.sm),
                     child: Image.asset(
                       assetPath!,
-                      errorBuilder: (_, __, ___) =>
+                      errorBuilder: (_, _, _) =>
                           Icon(icon, color: tint, size: AppDimens.iconMd),
                     ),
                   )
@@ -1038,7 +1038,7 @@ class DrSettingsRow extends StatelessWidget {
               ),
             ),
           ),
-          if (trailing != null) trailing!,
+          ?trailing,
           if (showChevron)
             Icon(
               Icons.arrow_forward_ios_rounded,

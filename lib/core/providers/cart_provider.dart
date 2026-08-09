@@ -26,7 +26,7 @@ class CartItem {
 
 class CartProvider extends ChangeNotifier {
   String? _serviceType; // 'lab', 'pharmacy', 'nursing'
-  List<CartItem> _items = [];
+  final List<CartItem> _items = [];
   double _extraFee = 0.0;
   
   // Patient details stored temporarily during checkout
@@ -69,6 +69,32 @@ class CartProvider extends ChangeNotifier {
   void removeItem(String id) {
     _items.removeWhere((item) => item.id == id);
     notifyListeners();
+  }
+
+  /// Sets an exact quantity, which is what the cart's stepper needs —
+  /// [addItem] can only ever increase it. A quantity of zero drops the line.
+  void setQuantity(String id, int quantity) {
+    final index = _items.indexWhere((i) => i.id == id);
+    if (index < 0) return;
+
+    if (quantity <= 0) {
+      _items.removeAt(index);
+    } else {
+      final item = _items[index];
+      _items[index] = CartItem(
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: quantity,
+        extraData: item.extraData,
+      );
+    }
+    notifyListeners();
+  }
+
+  int quantityOf(String id) {
+    final index = _items.indexWhere((i) => i.id == id);
+    return index < 0 ? 0 : _items[index].quantity;
   }
 
   void setPatientDetails(Map<String, dynamic> details) {
