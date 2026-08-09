@@ -33,6 +33,8 @@ class LabApiController extends Controller
                 'location' => $lab ? $lab->location : null,
                 'location_ar' => $lab ? $lab->location_ar : null,
                 'location_en' => $lab ? $lab->location_en : null,
+                'latitude' => $lab && $lab->latitude ? (float) $lab->latitude : null,
+                'longitude' => $lab && $lab->longitude ? (float) $lab->longitude : null,
             ];
         });
 
@@ -74,8 +76,8 @@ class LabApiController extends Controller
             'about_us' => $lab ? $lab->about_us : null,
             'about_us_ar' => $lab ? $lab->about_us_ar : null,
             'about_us_en' => $lab ? $lab->about_us_en : null,
-            'latitude' => $lab ? $lab->latitude : null,
-            'longitude' => $lab ? $lab->longitude : null,
+            'latitude' => $lab && $lab->latitude ? (float) $lab->latitude : null,
+            'longitude' => $lab && $lab->longitude ? (float) $lab->longitude : null,
         ];
 
         return response()->json([
